@@ -1,0 +1,269 @@
+/* ---------- MapLibre im Nacht-Look ---------- */
+.maplibregl-map { font-family: var(--f-body); background: #121418; }
+.maplibregl-canvas { outline: none; }
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { margin: 0 16px 34px 0; }
+.maplibregl-ctrl-group {
+  border-radius: 16px !important;
+  overflow: hidden;
+  background: var(--glass) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), var(--shadow-s) !important;
+}
+.maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid rgb(255 255 255 / 10%) !important; }
+.maplibregl-ctrl-group button:hover { background-color: rgb(255 255 255 / 10%) !important; }
+.maplibregl-ctrl-group button:focus-visible { box-shadow: inset 0 0 0 2.5px var(--lime) !important; }
+/* die Standard-Icons sind dunkel – auf Glas hell machen */
+.maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg) brightness(1.4); }
+.maplibregl-ctrl-attrib { font-size: 11px; background: rgb(18 18 18 / 80%) !important; color: var(--text-2); }
+.maplibregl-ctrl-attrib a { color: var(--text-2); }
+.maplibregl-ctrl-attrib.maplibregl-compact { margin: 0 8px 8px 0 !important; border-radius: 12px; }
+.maplibregl-ctrl-attrib-button { filter: invert(1); }
+
+/* 3D/2D-Schalter */
+.mode {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), var(--shadow-s);
+  cursor: pointer;
+}
+.mode__opt {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 36px;
+  border-radius: 999px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-2);
+  transition: background .25s, color .25s;
+}
+.mode[aria-pressed='true'] [data-mode='3d'],
+.mode[aria-pressed='false'] [data-mode='2d'] { background: #fff; color: #000; }
+
+/* ---------- Marker-Grundlage (Nullgrösse, Inhalt absolut) ---------- */
+.ring-tag-wrap, .route-tag-wrap, .bbw-wrap, .pin-wrap { width: 0 !important; height: 0 !important; }
+.pin-wrap:focus-visible { outline: none; }
+
+.ring-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+.is-active > .ring-tag { background: var(--lime); color: #000; box-shadow: 0 0 18px -2px var(--lime-glow); }
+
+/* ---------- BBW: leuchtender Standortpunkt ---------- */
+.bbw { position: absolute; pointer-events: none; }
+.bbw__beam {
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: 3px;
+  height: 44px;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--lime), rgb(184 255 60 / 0%));
+}
+.bbw__tag {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 80%);
+}
+.bbw__tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgb(184 255 60 / 30%); }
+.bbw__pulse {
+  position: absolute;
+  left: -24px;
+  top: -10px;
+  width: 48px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid var(--lime);
+  box-shadow: 0 0 16px var(--lime-glow);
+  animation: bbw-pulse 2.6s ease-out infinite;
+}
+@keyframes bbw-pulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+
+/* ---------- Spot-Pins: Bubbles mit weissem Rand, Preis-Pille darunter ---------- */
+.pin { --hue: var(--lime); position: absolute; left: 0; top: 0; cursor: pointer; }
+.pin__shadow {
+  position: absolute;
+  left: -16px;
+  top: -6px;
+  width: 32px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 70%), rgb(0 0 0 / 0%));
+}
+.pin__dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 0 0 2px #fff, 0 0 10px var(--hue);
+}
+.pin__ping {
+  position: absolute;
+  left: -18px;
+  top: -9px;
+  width: 36px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid var(--lime);
+  box-shadow: 0 0 12px var(--lime-glow);
+  opacity: 0;
+  pointer-events: none;
+}
+.pin__body {
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  transform-origin: 50% 130%;
+  animation: float 3.2s ease-in-out infinite;
+  animation-delay: var(--float, 0s);
+  transition: transform .35s var(--spring), opacity .25s;
+}
+.pin__body::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(rgb(255 255 255 / 90%), rgb(255 255 255 / 0%));
+  transform: translateX(-50%);
+}
+.pin__bubble {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background:
+    radial-gradient(120% 90% at 25% 15%, rgb(255 255 255 / 35%), transparent 55%),
+    linear-gradient(140deg, var(--hue), color-mix(in srgb, var(--hue) 45%, #000));
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 12px 22px -6px rgb(0 0 0 / 75%);
+  transition: box-shadow .25s, width .25s var(--spring), height .25s var(--spring);
+}
+.pin__bubble .ic { width: 24px; height: 24px; stroke-width: 2.1; }
+.pin__price {
+  margin-top: -8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 25%);
+}
+.pin__deal {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px #000;
+}
+.pin--deal .pin__bubble { box-shadow: 0 0 0 3px var(--sun), 0 0 18px -2px rgb(255 226 52 / 60%), 0 12px 22px -6px rgb(0 0 0 / 75%); }
+
+.is-far .pin__price { display: none; }
+.is-far .pin__bubble { width: 34px; height: 34px; }
+.is-far .pin__bubble .ic { width: 19px; height: 19px; }
+.is-far .pin__deal { width: 16px; height: 16px; font-size: 9px; top: -5px; right: -6px; }
+.is-far .pin-wrap:hover .pin__price,
+.is-far .pin-wrap:focus-visible .pin__price,
+.is-far .pin-wrap.is-active .pin__price { display: block; }
+
+.pin-wrap:hover .pin__body,
+.pin-wrap:focus-visible .pin__body { transform: translateX(-50%) scale(1.14); }
+.pin-wrap:focus-visible .pin__bubble { box-shadow: 0 0 0 3px var(--lime), 0 12px 22px -6px rgb(0 0 0 / 75%); }
+
+.pin-wrap.is-active .pin__body { transform: translateX(-50%) scale(1.28); }
+.pin-wrap.is-active .pin__bubble { box-shadow: 0 0 0 3px var(--lime), 0 0 0 7px rgb(184 255 60 / 25%), 0 0 30px var(--lime-glow); }
+.pin-wrap.is-active .pin__price { background: var(--lime); color: #000; }
+
+.pin-wrap.is-ghost .pin__body { transform: translateX(-50%) scale(.3); opacity: 0; pointer-events: none; }
+.pin-wrap.is-ghost .pin__dot { background: #555; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 40%); }
+.pin-wrap.is-ghost .pin__shadow { opacity: .3; }
+.pin-wrap.is-ghost .pin__ping { display: none; }
+
+@keyframes float { 50% { translate: 0 -5px; } }
+
+/* ---------- Luftlinie BBW → Spot ---------- */
+.route-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #000;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 60%), 0 0 24px -4px var(--lime-glow);
+  pointer-events: none;
+}
+.route-tag .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+
+@media (max-width: 899px) {
+  .mode { top: 12px; right: 22px; }
+  .mode__opt { min-width: 38px; height: 32px; font-size: 13px; }
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { margin: 0 22px 18px 0; }
+  .maplibregl-ctrl-group button { width: 38px !important; height: 38px !important; }
+  .pin__bubble { width: 38px; height: 38px; }
+  .pin__bubble .ic { width: 21px; height: 21px; }
+  .pin__price { font-size: 12px; }
+  .is-far .pin__bubble { width: 28px; height: 28px; box-shadow: 0 0 0 2.5px #fff, 0 8px 16px -6px rgb(0 0 0 / 75%); }
+  .is-far .pin--deal .pin__bubble { box-shadow: 0 0 0 2.5px var(--sun), 0 8px 16px -6px rgb(0 0 0 / 75%); }
+  .is-far .pin__bubble .ic { width: 16px; height: 16px; }
+  .bbw__tag { font-size: 12px; padding: 5px 10px 5px 8px; bottom: 34px; }
+  .bbw__beam { height: 38px; }
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zmittag-Radar · Projektwebsite M336</title>
+  <meta name="description" content="Projektwebsite der Gruppe 3 (M336): Team, Auftrag, Planung, Fortschritt, Reflexion und Prototyp von Zmittag-Radar.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23b8ff3c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23b8ff3c' stroke-width='4' opacity='.6'/%3E%3Cpath d='M32 32 L50 20' stroke='%23b8ff3c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/projekt.css?v=1">
+  <link rel="stylesheet" href="css/projekt-plan.css?v=1">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#start" aria-label="Zum Anfang">
+      <span class="brand__logo" aria-hidden="true"><i></i></span>
+      <span>Zmittag-Radar <small>Projekt</small></span>
+    </a>
+    <nav class="nav" aria-label="Bereiche">
+      <a href="#team">Team</a>
+      <a href="#auftrag">Auftrag</a>
+      <a href="#planung">Planung</a>
+      <a href="#zeitplan">Zeitplan</a>
+      <a href="#umsetzung">Umsetzung</a>
+      <a href="#stand">Stand</a>
+      <a href="#reflexion">Reflexion</a>
+      <a href="#ki">KI-Logbuch</a>
+      <a href="#unterlagen">Unterlagen</a>
+    </nav>
+    <a class="btn btn--lime top__cta" href="index.html" target="_blank" rel="noopener">App öffnen</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Menü"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section id="start" class="hero">
+      <div class="hero__radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      <div class="wrap hero__inner">
+        <p class="eyebrow reveal">M336 · Projekte traditionell umsetzen · Gruppe 3</p>
+        <h1 class="reveal">Zmittag&#8209;Radar</h1>
+        <p class="hero__lead reveal">Schnell und günstig essen rund um die BBW. Eine Web-App, die Lernenden in der Mittagspause zeigt, <em>was es kostet, wie weit es ist und wo es Vergünstigungen gibt.</em></p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--lime" href="#umsetzung">Prototyp ansehen</a>
+          <a class="btn btn--ghost" href="#planung">Zur Planung</a>
+        </div>
+        <dl class="stats reveal">
+          <div><dt>Vorgänge</dt><dd data-stat="tasks">0</dd></div>
+          <div><dt>Tage Projektdauer</dt><dd data-stat="duration">0</dd></div>
+          <div><dt>Kritische Vorgänge</dt><dd data-stat="critical">0</dd></div>
+          <div><dt>% erledigt</dt><dd data-stat="overall">0</dd></div>
+        </dl>
+        <p class="hero__meta reveal">Auftraggeber: T. Piana · Team: Alicia, Maksym, Yeabsera · BBW Winterthur</p>
+      </div>
+      <a class="hero__scroll" href="#team" aria-label="Weiter zum Team"><span></span></a>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="sec">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">01</span><h2>Unser Team</h2><p>Drei Personen, fünf Phasen, 30 Vorgänge. Die Rollen ergeben sich aus der Verantwortung in der Vorgangsliste.</p></header>
+        <div class="team" id="team-grid"></div>
+      </div>
+    </section>
+
+    <!-- AUFTRAG -->
+    <section id="auftrag" class="sec sec--alt">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">02</span><h2>Auftrag &amp; Projektidee</h2><p>Welches Problem lösen wir, warum dieses Projekt, und wie gehen wir vor?</p></header>
+        <div class="cols3">
+          <article class="card reveal" style="--i:0"><span class="card__ico">⏱</span><h3>Das Problem</h3><p>Lernende haben über Mittag wenig Zeit und ein knappes Budget. Infos zu Preis, Distanz und Angeboten sind über Kartendienste, Websites und Social Media verteilt. So verlieren sie Zeit mit Suchen, gehen immer an die gleichen Orte oder zahlen zu viel.</p></article>
+          <article class="card reveal" style="--i:1"><span class="card__ico">📡</span><h3>Unsere Idee</h3><p>Eine App, die Food-Spots rund um die BBW auf einer Karte zeigt: Angebot, Preis, Gehzeit, Stosszeiten und Coupons auf einen Blick. Die Suche startet bei der BBW und lässt sich im Umkreis erweitern. Filter und Vergleich helfen beim Entscheiden.</p></article>
+          <article class="card reveal" style="--i:2"><span class="card__ico">🎯</span><h3>Warum dieses Projekt?</h3><p>Das Problem kennen wir aus dem eigenen Alltag. Es ist ein echtes Digitalisierungsprojekt mit klarer Zielgruppe, und auch Food-Spots profitieren: Sie erreichen eine junge, regelmässig wiederkehrende Kundschaft.</p></article>
+        </div>
+
+        <h3 class="sub reveal">Messbare Ziele</h3>
+        <div class="table-wrap reveal">
+          <table class="table">
+            <thead><tr><th>Nr.</th><th>Ziel</th><th>Messgrösse</th><th>Stand</th></tr></thead>
+            <tbody id="goal-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="cols2">
+          <div class="card reveal"><h3>Im Projektumfang</h3><ul class="checks"><li>Prototyp mit Karte, Umkreissuche, Detail, Vergleich, Coupons</li><li>Erfassung der Food-Spots rund um die BBW</li><li>Nutzertests mit Lernenden und Auswertung</li><li>Abklärung des wirtschaftlichen Potenzials</li></ul></div>
+          <div class="card reveal"><h3>Nicht im Projektumfang</h3><ul class="checks checks--no"><li>Veröffentlichung im App-Store, produktiver Betrieb</li><li>Echtzeit-Anbindung an Reservations- und Kassensysteme</li><li>Bezahlfunktion in der App</li><li>Verbindliche Verträge mit Partnerbetrieben</li></ul><p class="note">Datenschutz: keine Registrierung, keine Personendaten, keine Standortdaten. Die Suche startet immer bei der BBW.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANUNG -->
+    <section id="planung" class="sec">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">03</span><h2>Projektstrukturplan</h2><p>Phasenorientiert in fünf Phasen. So folgt jede Phase logisch auf die vorherige, und die Arbeitspakete lassen sich klar einer Person zuordnen. <b>Tipp:</b> Ein Klick auf ein Paket zeigt es im Netzplan.</p></header>
+        <div class="psp" id="psp"></div>
+
+        <header class="sec__head sec__head--small reveal"><h3>Arbeitspakete</h3><p>Je drei Arbeitspakete pro Person, ausführlich beschrieben. Klicken zum Aufklappen.</p></header>
+        <div class="wps" id="wp-list"></div>
+        <p class="reveal"><a class="link" href="docs/arbeitspakete.pdf" target="_blank" rel="noopener">Arbeitspakete als PDF öffnen →</a></p>
+      </div>
+    </section>
+
+    <!-- ZEITPLAN -->
+    <section id="zeitplan" class="sec sec--alt">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">04</span><h2>Vorgangsliste, Netzplan &amp; Balkenplan</h2><p>Alle drei Pläne werden hier live aus derselben Vorgangsliste berechnet: Vorwärts- und Rückwärtsrechnung, Puffer und kritischer Pfad.</p></header>
+
+        <div class="toolbar reveal">
+          <h3>Vorgangsliste</h3>
+          <div class="filter" data-target="#task-rows">
+            <button data-owner="all" class="is-on">Alle</button>
+            <button data-owner="maksym" style="--c:#b8ff3c">Maksym</button>
+            <button data-owner="yabi" style="--c:#4cc9ff">Yeabsera</button>
+            <button data-owner="alicia" style="--c:#ff4f81">Alicia</button>
+          </div>
+        </div>
+        <div class="table-wrap table-wrap--tall reveal">
+          <table class="table table--tasks">
+            <thead><tr><th>ID</th><th>Vorgang</th><th class="num">Dauer</th><th>Verantwortlich</th><th>Vorgänger</th><th class="num">FAZ</th><th class="num">FEZ</th><th class="num">Puffer</th></tr></thead>
+            <tbody id="task-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="toolbar reveal" id="netzplan">
+          <h3>Netzplan</h3>
+          <div class="legend"><span class="legend__crit">Kritischer Pfad</span><span class="legend__node"><b>Dauer · GP · FP</b> / FAZ · FEZ / SAZ · SEZ</span><button class="net__fit" id="net-fit">Kompaktansicht</button></div>
+        </div>
+        <div class="net__scroll reveal" id="net"></div>
+        <p class="note reveal">Kritischer Pfad: Jede Verzögerung auf diesen Vorgängen verschiebt das Projektende. Puffer haben nur 2.2.3 (Datenschutz), 3.1.2 (Karte), 3.1.3 (Filter), 3.2.3 (Coupons) und 4.2.1 (Feedback). Diese Arbeiten können bei Engpässen etwas später starten.</p>
+
+        <div class="toolbar reveal">
+          <h3>Balkenplan</h3>
+          <div class="filter" data-target="#gantt">
+            <button data-owner="all" class="is-on">Alle</button>
+            <button data-owner="maksym" style="--c:#b8ff3c">Maksym</button>
+            <button data-owner="yabi" style="--c:#4cc9ff">Yeabsera</button>
+            <button data-owner="alicia" style="--c:#ff4f81">Alicia</button>
+          </div>
+        </div>
+        <div class="gantt reveal" id="gantt"></div>
+        <ul class="ms-list reveal" id="ms-list"></ul>
+      </div>
+    </section>
+
+    <!-- UMSETZUNG -->
+    <section id="umsetzung" class="sec">
+      <div class="wrap umsetzung">
+        <div>
+          <header class="sec__head reveal"><span class="sec__no">05</span><h2>Projektumsetzung</h2><p>Der Prototyp läuft bereits. Er ist direkt hier im Handy eingebettet, voll bedienbar, mit Food-Spots rund um die BBW Pionierpark.</p></header>
+          <ul class="features">
+            <li class="reveal"><a href="index.html#radar" target="_blank" rel="noopener"><b>3D-Radar-Karte</b><span>Food-Spots im Umkreis 300 m / 500 m / 1 km, Start immer bei der BBW</span></a></li>
+            <li class="reveal"><a href="index.html#radar" target="_blank" rel="noopener"><b>Filter</b><span>Preis, vegetarisch, Take-away – Ergebnis in max. 3 Klicks</span></a></li>
+            <li class="reveal"><a href="index.html#radar" target="_blank" rel="noopener"><b>Detailansicht</b><span>Preis, Gehzeit, Stosszeiten, Reservation und Angebot</span></a></li>
+            <li class="reveal"><a href="index.html#vergleich" target="_blank" rel="noopener"><b>Vergleich</b><span>Zwei Spots direkt nebeneinander</span></a></li>
+            <li class="reveal"><a href="index.html#deals" target="_blank" rel="noopener"><b>Coupons</b><span>Spezialangebote für Lernende zum Vorzeigen</span></a></li>
+          </ul>
+          <a class="btn btn--lime reveal" href="index.html" target="_blank" rel="noopener">App im Vollbild öffnen</a>
+        </div>
+        <div class="phone reveal" aria-label="Eingebettete App">
+          <div class="phone__notch"></div>
+          <iframe src="index.html" title="Zmittag-Radar App" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAND -->
+    <section id="stand" class="sec sec--alt">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">06</span><h2>Projektfortschrittsbericht</h2><p>Stand 18.12.2026. Alles Wichtige für das Steering Board auf einen Blick.</p></header>
+        <div class="status">
+          <div class="card ring-wrap reveal">
+            <div class="ring"><div class="ring__in"><b data-stat="overall">0</b><span>% erledigt</span></div></div>
+            <p class="note">Gewichtet nach geplanten Tagen je Phase</p>
+          </div>
+          <div class="card reveal"><h3>Fortschritt je Phase</h3><div id="bars" class="bars"></div></div>
+        </div>
+        <h3 class="sub reveal">Ampeln</h3>
+        <div class="lights" id="lights"></div>
+
+        <div class="cols2">
+          <div class="card reveal"><h3>Lieferobjekte &amp; Termine</h3><ul class="timeline" id="deliverables"></ul></div>
+          <div class="card reveal"><h3>Risiken &amp; Massnahmen</h3>
+            <div class="table-wrap"><table class="table table--compact"><thead><tr><th>Risiko</th><th>Auswirkung</th><th>Massnahme</th></tr></thead><tbody id="risk-rows"></tbody></table></div>
+          </div>
+        </div>
+
+        <article class="request reveal">
+          <span class="request__tag">Antrag an das Steering Board</span>
+          <h3 id="req-ask"></h3>
+          <div class="cols2 cols2--tight">
+            <div><h4>Problem in der Umsetzung</h4><p id="req-problem"></p></div>
+            <div><h4>Begründung</h4><p id="req-reason"></p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- REFLEXION -->
+    <section id="reflexion" class="sec">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">07</span><h2>Reflexion</h2><p>Überwachung, Steuerung und Zusammenarbeit im Team, ehrlich betrachtet, mit konkreten Massnahmen für das nächste Projekt.</p></header>
+        <div class="refls" id="refl"></div>
+      </div>
+    </section>
+
+    <!-- KI -->
+    <section id="ki" class="sec sec--alt">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">08</span><h2>KI-Logbuch</h2><p>Wie wir KI als Werkzeug eingesetzt haben, was sie vorgeschlagen hat und was wir daraus gemacht haben (Spalten gemäss Vorlage).</p></header>
+        <div class="table-wrap reveal">
+          <table class="table table--log">
+            <thead><tr><th>Datum</th><th>Name</th><th>Aufgabe</th><th>Prompt / Anfrage</th><th>KI-Modell</th><th>KI-Ergebnis</th><th>Unsere Entscheidung</th></tr></thead>
+            <tbody id="log-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNTERLAGEN -->
+    <section id="unterlagen" class="sec">
+      <div class="wrap">
+        <header class="sec__head reveal"><span class="sec__no">09</span><h2>Unterlagen</h2><p>Alle Planungselemente mit einem Klick: Sie öffnen sich direkt hier und lassen sich auch in einem neuen Tab öffnen.</p></header>
+        <div class="docs" id="doc-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>Zmittag-Radar · Gruppe 3 · M336 BBW Winterthur · 2026</span>
+      <span>Kartendaten © OpenStreetMap-Mitwirkende · Karte: OpenFreeMap / MapLibre · Tastatur: ← → springt zwischen Bereichen</span>
+    </div>
+  </footer>
+
+  <dialog id="viewer" class="viewer">
+    <div class="viewer__bar">
+      <h3 id="viewer-title">Dokument</h3>
+      <div class="viewer__actions">
+        <a id="viewer-dl" class="btn btn--ghost btn--sm" download hidden>Word herunterladen</a>
+        <a id="viewer-open" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Neuer Tab ↗</a>
+        <button class="btn btn--lime btn--sm" data-close>Schliessen</button>
+      </div>
+    </div>
+    <iframe id="viewer-frame" title="Dokumentansicht" src="about:blank"></iframe>
+  </dialog>
+
+  <script src="js/projekt-data.js?v=1"></script>
+  <script src="js/projekt-plan.js?v=1"></script>
+  <script src="js/projekt-views.js?v=1"></script>
+  <script src="js/projekt.js?v=1"></script>
+</body>
+</html>
