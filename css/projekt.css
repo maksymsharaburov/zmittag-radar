@@ -280,3 +280,4 @@ body { overflow-x: clip; }
 .more[open] summary { display: none; }
 .table--log { min-width: 1180px; }
 .table--log .prompt { min-width: 320px; max-width: 380px; }
+.table--log .prompt { white-space: pre-line; }
