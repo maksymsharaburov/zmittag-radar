@@ -151,9 +151,16 @@
     return col("Das lief gut", "refl--good", D.REFLECTION.good) + col("Das war schwierig", "refl--hard", D.REFLECTION.hard) + col("Das machen wir nächstes Mal", "refl--next", D.REFLECTION.next);
   }
 
+  function promptCell(text) {
+    const MAX = 220;
+    if (text.length <= MAX) return `«${esc(text)}»`;
+    const cut = text.slice(0, text.lastIndexOf(" ", MAX));
+    return `<details class="more"><summary>«${esc(cut)} …»<span>ganzen Prompt zeigen</span></summary>«${esc(text)}»</details>`;
+  }
+
   function logbook() {
     return D.LOGBOOK.map((l) => `<tr><td class="mono nowrap">${esc(l.date)}</td><td>${esc(l.name)}</td><td>${esc(l.task)}</td>
-      <td class="prompt">«${esc(l.prompt)}»</td><td>${esc(l.model)}</td><td>${esc(l.result)}</td>
+      <td class="prompt">${promptCell(l.prompt)}</td><td>${esc(l.model)}</td><td>${esc(l.result)}</td>
       <td><span class="decision" data-d="${esc(l.decision)}">${esc(l.decision)}</span><small>${esc(l.why)}</small></td></tr>`).join("");
   }
 

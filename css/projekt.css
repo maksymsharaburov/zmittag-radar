@@ -274,3 +274,9 @@ body { overflow-x: clip; }
 }
 .sec__head h2, .sub, .card h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 @media (max-width: 560px) { .sec__head h2 { font-size: 34px; } }
+.more summary { cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary span { display: block; margin-top: 6px; color: var(--lime); font-style: normal; font-weight: 700; font-size: 13px; }
+.more[open] summary { display: none; }
+.table--log { min-width: 1180px; }
+.table--log .prompt { min-width: 320px; max-width: 380px; }
